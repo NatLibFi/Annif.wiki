@@ -25,6 +25,13 @@ The `sources` setting is a comma-separated list of projects whose results will b
 
 This setting would give twice as much weight on results from `mllm-en` compared to results from `tfidf-en`.
 
+## Hyperparameter (weights) optimization
+Instead of searching optimal weights manually it is possible to use `hyperopt` command for this.
+In case of the (simple) backend, the hyperopt operation generates different combinations of the weights and computes evaluation metrics on a validation set.
+The validation set should not include any of the documents in the training set. Here is an example on how to try 100 different hyperparameter combinations, running 4 jobs in parallel on multiple CPU cores:
+
+    annif hyperopt ensemble-en --trials 100 --jobs 4 /path/to/validation-set/
+
 ## Usage
 
 Load a vocabulary:
