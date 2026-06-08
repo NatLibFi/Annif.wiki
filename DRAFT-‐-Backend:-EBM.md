@@ -145,7 +145,8 @@ You can also fine-tune custom models and pass these to the EBM backend.
 For example [KatjaK/gnd_retriever_full](https://huggingface.co/KatjaK/gnd_retriever_full)
 is a model fine-tuned for matching German title to keyword pairs.
 
-TODO Emphasize how to enable GPU, but could its enablement be made simpler or default?
+> [!TIP]
+> GPU usage is automatically enabled, if you have installed all the necessary dependencies. You can have more control on how your GPUs are used with the parameters `embedding_model_args`, `encode_args_vocab` and `encode_args_documents` as demonstrated in the examples below. 
 
 ###### API-mode: HuggingFaceTEI
 [HuggingFace Text Embedding Inference](https://huggingface.co/docs/text-embeddings-inference/index) (TEI) is a toolkit for deployment and serving text embedding models.
