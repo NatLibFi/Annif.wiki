@@ -87,10 +87,11 @@ name=ebm-bge-m3
 language=en
 backend=ebm
 analyzer=snowball(english)
+embedding_model_name=BAAI/bge-m3
+embedding_model_deployment=in-process
 vocab=yso
-# TODO Parameters necessary for a minimal config for in-process GPU usage?
 ```
-This is equivalent to setting `embedding_model_name=BAAI/bge-m3`.
+If you have installed all the necessary dependencies, GPU usage is automatically enabled. 
 
 The following sections guide you through further parameters in the individual stages that
 EBM undergoes during training and inference.
@@ -110,6 +111,7 @@ The selection between in-process and API mode is controlled with the `embedding_
 Either of the `HuggingFaceTEI` or `OpenAI` enable the API mode, see below for the related parameters.
 
 ###### in-process
+
 The most important parameter in the in-process mode is the sentence transformer
 model. The additional parameter `embedding_model_args` can be used to pass further
 parameters to the SentenceTransformer class. See below examples.
