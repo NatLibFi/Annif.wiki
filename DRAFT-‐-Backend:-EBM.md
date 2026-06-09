@@ -105,10 +105,9 @@ The chunks and vocabulary are processed by the same embedding model.
 The selection between in-process and API mode is controlled with the `embedding_model_deployment` parameter, allowing values:
 
   * `in-process`
-  * `HuggingFaceTEI`
-  * `OpenAI`
+  * `api`
 
-Either of the `HuggingFaceTEI` or `OpenAI` enable the API mode, see below for the related parameters.
+See below for the related parameters.
 
 ###### in-process
 
@@ -120,10 +119,9 @@ Parameter | Default | Description
 -------- | -------- | --------------
 `embedding_dimensions` | 1024  | This is the embedding vector size. Some models, e.g. Jina-AI, support truncation of embedding dimensions. Make sure this size is supported by the embedding model.
 `embedding_model_name` | `BAAI/bge-m3` | Hugging Face identifier for a model of class Sentence Transformer
-`embedding_model_deployment` | `in-process` | see above  **# TODO Is this line needed here?**
-`embedding_model_args` | `{"device": "cpu", "trust_remote_code": False}` | A dictionary of parameters passed to the method `SentenceTransformer`, when loading the embedding model
-`encode_args_vocab` |  `{"batch_size": 32, "show_progress_bar": True}` | A dictionary of parameters passed to the method `SentenceTransformer.encode`, when generating embeddings for vocabulary
-`encode_args_documents` | `{"batch_size": 32, "show_progress_bar": True}` | A dictionary of parameters passed to the method `SentenceTransformer.encode`, when generating embeddings for document chunks
+`embedding_model_args` | `{"device": "cpu", "trust_remote_code": False}` | A dictionary of parameters passed to the method `SentenceTransformer`, when loading the embedding model in-process
+`encode_args_vocab` |  `{"batch_size": 32, "show_progress_bar": True}` | A dictionary of parameters passed to the method `SentenceTransformer.encode`, when generating embeddings for vocabulary in-process
+`encode_args_documents` | `{"batch_size": 32, "show_progress_bar": True}` | A dictionary of parameters passed to the method `SentenceTransformer.encode`, when generating embeddings for document chunks in-process
 
 See below examples on using `embedding_model_args`, `encode_args_vocab` and `encode_args_documents` to allow advanced handling of the embedding generation process. Usually,
 for vocab embeddings (which are short texts only), one can afford a much higher
@@ -150,30 +148,12 @@ is a model fine-tuned for matching German title to keyword pairs.
 > [!TIP]
 > GPU usage is automatically enabled, if you have installed all the necessary dependencies. You can have more control on how your GPUs are used with the parameters `embedding_model_args`, `encode_args_vocab` and `encode_args_documents` as demonstrated in the examples below. 
 
-###### API-mode: HuggingFaceTEI
-[HuggingFace Text Embedding Inference](https://huggingface.co/docs/text-embeddings-inference/index) (TEI) is a toolkit for deployment and serving text embedding models.
+###### API-mode: 
 
-For using HuggingFaceTEI the `embedding_model_args` needs to include the
-configuration for the HuggingFaceTEI API like this:
-```
-embedding_model_deployment=HuggingFaceTEI
-embedding_model_args={"api_address": "BASE_URL/embed", "headers": {"Content-Type": "application/json"}}
-```
-TODO: The setting the `"headers": {"Content-Type": "application/json"}` does not seem necessary for OpenAI API use, it is necessary for HFTEI?
-
-Note that in this case `embedding_model_name` would not change the actual
-content that is served by the API. The configuration what model can be served
-lies with the external API service.
-`BASE_URL` would be something like `http://localhost:8090/`, if you deploy the
-HuggingFace TEI server locally.
-
-TODO: Instruct how to start the HFTEI service locally?
-
-###### API-mode: OpenAI
 To use an OpenAI compatible API, you can use a configuration like this:
 ```
 embedding_model_deployment=OpenAI
-embedding_model_args={"api_address": "<API_URL>", "headers": {"Content-Type": "application/json"}}
+embedding_model_args={"api_address": "<API_URL>"}
 encode_args_documents={"truncate_prompt_tokens": 8192}
 encode_args_vocab={"truncate_prompt_tokens": 8192}
 ```
@@ -376,6 +356,20 @@ Note, however, that this multiplies with the setting of the environment variable
 # set number of threads used by Intel's Math Kernel Library (MKL)
 export MKL_NUM_THREADS=3
 ```
+
+## Using EBM with a Redis Embedding Cache
+
+A Redis embedding cache is database service that you can deploy locally to store previously generated vector embeddings for later reuse. This is useful in development setups, where you run the same process with the same data in many iterations, e.g. optimization of an ensemble backend. Another application is, when you alter the training data or vocab only by a few instances. Previously generatedd embeddings can then be recovered from the Redis cache. 
+
+See the official redis [documentation](https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/embeddings_cache/). A redis instance can be deployed using [docker](https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/docker/).
+
+EBM supports usage of a Redis Cache with two optional parameters:
+
+Parameter           | Default | Description
+------------------- | -------- | --------------
+`embedding_cache_url` | None | The url to your redics cache, e.g. `redis://localhost:6379`
+`embedding_cache_ttl` | None | A time-to-live parameter (in seconds), passed to the redis cache, how long embeddings should be stored 
+
 
 ## Usage
 
