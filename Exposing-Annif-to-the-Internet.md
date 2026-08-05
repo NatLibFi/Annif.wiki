@@ -1,25 +1,25 @@
 
 *Draft*
 
-Annif can be used in production by REST API or Web UI. These can be opened to everyone or only users in a private network. 
-
-One example is the [Finto AI service](https://ai.finto.fi/) by the National Library of Finland. It is run on an OpenShift Container Platform environment. [Finto AI's GitHub repository](https://github.com/NatLibFi/FintoAI) contains code for the service.
+Annif exposes its functionality via a REST API and a Web UI in production environments. These interfaces can be configured to accept connections from the public internet or restricted to a private internal network.
 
 ## Security considerations
 
 > [!WARNING]
->When exposing Annif to the public internet, be aware that Annif on its own only provides a basic REST API and Web UI but *does not include* any authentication or authorization mechanisms (apart from project-level visibility settings and the `allow_learn` setting). It also does not protect against server or network overload, denial of service attacks and other potentially malicious traffic.
+>When exposing Annif to the public internet, be aware that Annif on its own only provides a basic REST API and Web UI but *does not include* any authentication or authorization mechanisms. Due to its scope as a microservice, Annif also lacks built-in protections against server overload, Denial of Service (DoS) attacks, or other forms of malicious traffic.
 
 > [!IMPORTANT]
->To protect an Annif service from potentially harmful traffic, its REST API and Web UI should be placed behind a web proxy, web application firewall and/or API gateway. Examples of such infrastructure include Nginx in reverse proxy mode, Apache with `mod_proxy`, or commercial solutions such as Cloudflare or Fastly. The proxy service should take care of aspects such as:
+>To mitigate security risks, Annif’s REST API and Web UI should always sit behind a reverse proxy, Web Application Firewall (WAF), or API gateway when exposed publicly. Common solutions include Nginx or Apache (configured as a reverse proxy), as well as managed services like Cloudflare or Fastly. The proxy service must handle:
 >
 >* authorization and authentication (e.g. with a password or API key)
->* rate limits
->* request size limits
->* filtering of malicious or misconfigured traffic and bots
->* restricting access to specific API methods
+>* rate limiting to prevent resource exhaustion
+>* request size limits to block oversized payloads
+>* traffic filtering to block malicious requests and automated bots
+>* method restrictions to limit access to specific API endpoints and/or the Web UI
 >
->By its nature, Annif performs relatively heavy computation on incoming requests. When doing so, it may consume large amounts of CPU and/or RAM. When facing an unknown amount of incoming traffic, it is important to limit the consequences of potential resource exhaustion on the server infrastructure running Annif. A particularly large request or a flood of requests may cause out-of-memory errors or excessively long computation. Running Annif in an isolated environment separate from other important services helps to limit the risks associated with high resource use; even if the server running Annif is temporarily overloaded, it should not cause degradation of other services. We also recommend using a framework that automatically restarts the Annif service in case of crashes or lack of timely responses.
+>By its nature, Annif performs computationally intensive tasks on incoming requests, which can consume significant CPU and memory resources. Uncontrolled traffic volume can lead to resource exhaustion, degrading or crashing the server. Specifically, a single large request or a flood of requests may cause excessive computation times or trigger out-of-memory errors. 
+>
+> We recommend running Annif in an isolated container or environment separate from critical services. This isolation ensures that if Annif becomes overloaded, it does not degrade the performance of other applications on the same host. Additionally, use a process manager or container orchestrator (e.g., systemd, Docker, Kubernetes) configured to automatically restart Annif if it crashes or becomes unresponsive.
 
 ## Web component stack
 Annif is based on [Flask](https://flask.palletsprojects.com/en/2.2.x/),
@@ -53,5 +53,8 @@ The image includes Gunicorn as well as all optional dependencies of Annif
 (see how to [customize the Annif image](https://github.com/NatLibFi/Annif/wiki/Usage-with-Docker#customizing-docker-image) for example to reduce the size of the image).
 NGINX is better to be run on a separete container.
 
+## Real world example
+
+For a real-world example of Annif deployment, see the [Finto AI service](https://ai.finto.fi/) by the National Library of Finland, which runs on OpenShift Container Platform. See [Finto AI's GitHub repository](https://github.com/NatLibFi/FintoAI) for the service configuration.
 
 See also: [Annif tutorial: production use](https://github.com/NatLibFi/Annif-tutorial#book-optional-production-use)
