@@ -39,4 +39,4 @@ The image includes Gunicorn as well as all optional dependencies of Annif
 NGINX is better to be run on a separete container.
 
 
-See also:[Annif tutorial: production use](https://github.com/NatLibFi/Annif-tutorial#book-optional-production-use)
+See also: [Annif tutorial: production use](https://github.com/NatLibFi/Annif-tutorial#book-optional-production-use)
