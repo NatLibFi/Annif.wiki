@@ -1,4 +1,6 @@
 
+*Draft*
+
 Annif can be used in production by REST API or Web UI. These can be opened to everyone or only users in a private network. 
 
 One example is the [Finto AI
