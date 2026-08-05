@@ -7,17 +7,19 @@ One example is the [Finto AI service](https://ai.finto.fi/) by the National Libr
 
 ## Security considerations
 
-When exposing Annif to the public internet, be aware that Annif on its own only provides a basic REST API and Web UI but *does not include* any authentication or authorization mechanisms (apart from project-level visibility settings and the `allow_learn` setting). It also does not protect against server or network overload, denial of service attacks and other potentially malicious traffic.
+> [!WARNING]
+>When exposing Annif to the public internet, be aware that Annif on its own only provides a basic REST API and Web UI but *does not include* any authentication or authorization mechanisms (apart from project-level visibility settings and the `allow_learn` setting). It also does not protect against server or network overload, denial of service attacks and other potentially malicious traffic.
 
-To protect an Annif service from potentially harmful traffic, its REST API and Web UI should be placed behind a web proxy, web application firewall and/or API gateway. Examples of such infrastructure include Nginx in reverse proxy mode, Apache with `mod_proxy`, or commercial solutions such as Cloudflare or Fastly. The proxy service should take care of aspects such as:
-
-* authorization and authentication (e.g. with a password or API key)
-* rate limits
-* request size limits
-* filtering of malicious or misconfigured traffic and bots
-* restricting access to specific API methods
-
-By its nature, Annif performs relatively heavy computation on incoming requests. When doing so, it may consume large amounts of CPU and/or RAM. When facing an unknown amount of incoming traffic, it is important to limit the consequences of potential resource exhaustion on the server infrastructure running Annif. A particularly large request or a flood of requests may cause out-of-memory errors or excessively long computation. Running Annif in an isolated environment separate from other important services helps to limit the risks associated with high resource use; even if the server running Annif is temporarily overloaded, it should not cause degradation of other services. We also recommend using a framework that automatically restarts the Annif service in case of crashes or lack of timely responses.
+> [!IMPORTANT]
+>To protect an Annif service from potentially harmful traffic, its REST API and Web UI should be placed behind a web proxy, web application firewall and/or API gateway. Examples of such infrastructure include Nginx in reverse proxy mode, Apache with `mod_proxy`, or commercial solutions such as Cloudflare or Fastly. The proxy service should take care of aspects such as:
+>
+>* authorization and authentication (e.g. with a password or API key)
+>* rate limits
+>* request size limits
+>* filtering of malicious or misconfigured traffic and bots
+>* restricting access to specific API methods
+>
+>By its nature, Annif performs relatively heavy computation on incoming requests. When doing so, it may consume large amounts of CPU and/or RAM. When facing an unknown amount of incoming traffic, it is important to limit the consequences of potential resource exhaustion on the server infrastructure running Annif. A particularly large request or a flood of requests may cause out-of-memory errors or excessively long computation. Running Annif in an isolated environment separate from other important services helps to limit the risks associated with high resource use; even if the server running Annif is temporarily overloaded, it should not cause degradation of other services. We also recommend using a framework that automatically restarts the Annif service in case of crashes or lack of timely responses.
 
 ## Web component stack
 Annif is based on [Flask](https://flask.palletsprojects.com/en/2.2.x/),
