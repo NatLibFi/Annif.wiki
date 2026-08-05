@@ -1,6 +1,3 @@
-
-*Draft*
-
 Annif exposes its functionality via a REST API and a Web UI in production environments. These interfaces can be configured to accept connections from the public internet or restricted to a private internal network.
 
 ## Security considerations
