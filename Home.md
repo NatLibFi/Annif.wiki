@@ -16,6 +16,7 @@ Get started with Annif, understand system requirements, and learn about supporte
 ## 🚀 Deployment
 Guides for running Annif in production environments.
 - [[Usage with Docker]]: Containerized deployment
+- [[Exposing Annif to the Internet]]: Security and stability considerations for a publicly accessible service
 - [[Running as a WSGI service]]: Deployment as a traditional web service
 
 ## 🖥️ User Interfaces
