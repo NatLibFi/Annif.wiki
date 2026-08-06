@@ -9,6 +9,7 @@
   * [[Architecture]]
 * 🚀 Deployment
   * [[Usage with Docker]]
+  * [[Exposing Annif to the Internet]]
   * [[Running as a WSGI service]]
 * 🖥️ User Interfaces
   * [[Command line interface]]
