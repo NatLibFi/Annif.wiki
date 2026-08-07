@@ -1,20 +1,20 @@
 # Install Docker
 
-To be able to use Docker in your system, you need to have installed Docker-engine. Step-by-step instructions for this for Windows 10, MacOS, and Linux distributions can be found in [Docker documentation](https://docs.docker.com/install/). 
+To be able to use Docker in your system, you need to have installed Docker-engine. Step-by-step instructions for this for Windows 10, MacOS, and Linux distributions can be found in [Docker documentation](https://docs.docker.com/install/).
 
 # Running Annif in Docker container
 
-These instructions have been written for Linux use, but most of them should work also when using Windows or MacOS. Windows and MacOS users should make sure the available memory for Docker is at least 8 GB (click the whale icon in the notification area, and select Settings -> Advanced). In Windows you should use a Command Prompt or PowerShell terminal window for entering the commands. 
+These instructions have been written for Linux use, but most of them should work also when using Windows or MacOS. Windows and MacOS users should make sure the available memory for Docker is at least 8 GB (click the whale icon in the notification area, and select Settings -> Advanced). In Windows you should use a Command Prompt or PowerShell terminal window for entering the commands.
 
 "Installation" is very easy: The following command will download the Docker image for Annif from [quay.io](https://quay.io/) registry  (if the image does not yet exist locally) and start the Bash shell in a container:
 
-    docker run -it --rm quay.io/natlibfi/annif bash 
+    docker run -it --rm quay.io/natlibfi/annif bash
 
-In the shell it is possible to run Annif [commands](https://annif.readthedocs.io/en/stable/source/commands.html) (here the `-it` option is for enabling interactive mode and `--rm` for removing the container when it is exited). The container can be exited with `exit` command. (Note that by default Docker image with the `latest` tag is used, which in case of Annif is build on the current `main` git branch; to use an image of a specific release, append the image name with a colon and the release version number, use e.g. `quay.io/natlibfi/annif:0.42`. The first release with Docker image is 0.42) 
+In the shell it is possible to run Annif [commands](https://annif.readthedocs.io/en/stable/source/commands.html) (here the `-it` option is for enabling interactive mode and `--rm` for removing the container when it is exited). The container can be exited with `exit` command. (Note that by default Docker image with the `latest` tag is used, which in case of Annif is build on the current `main` git branch; to use an image of a specific release, append the image name with a colon and the release version number, use e.g. `quay.io/natlibfi/annif:0.42`. The first release with Docker image is 0.42)
 
 However, the Annif image itself does not contain any vocabulary or training data. A directory containing these can be [bind mounted](https://docs.docker.com/storage/bind-mounts/) from the host file system to the container using the syntax `-v /absolute_path/on/host:/path/in/container` after the `docker run` command. (Alternatively, it is possible to create and mount a [named volume](https://success.docker.com/article/different-types-of-volumes), which initially is empty, and get data into it by [copying](https://docs.docker.com/engine/reference/commandline/cp/) from host or fetching from internet, e.g. using wget in a running container to dowload [Annif-corpora GitHub repository](https://github.com/NatLibFi/Annif-corpora).
 
-Also, the user in a Docker container is by default not the same as on the host system and any file created in a container is not owned by the host user, and with bind mounts this can lead to problems with file permissions. Therefore it is best to make [the user in the container](https://docs.docker.com/engine/reference/run/#user) the same as on the host, using `-u $(id -u):$(id -g)` ([in Windows this is not possible](https://docs.docker.com/docker-for-windows/faqs/#can-i-change-permissions-on-shared-volumes-for-container-specific-deployment-requirements) and this option can be omitted). 
+Also, the user in a Docker container is by default not the same as on the host system and any file created in a container is not owned by the host user, and with bind mounts this can lead to problems with file permissions. Therefore it is best to make [the user in the container](https://docs.docker.com/engine/reference/run/#user) the same as on the host, using `-u $(id -u):$(id -g)` ([in Windows this is not possible](https://docs.docker.com/docker-for-windows/faqs/#can-i-change-permissions-on-shared-volumes-for-container-specific-deployment-requirements) and this option can be omitted).
 
 With the bind-mount and user-setting options the command to run bash in a container with Annif looks like this:
 
@@ -23,7 +23,7 @@ With the bind-mount and user-setting options the command to run bash in a contai
         -u $(id -u):$(id -g) \
         -it quay.io/natlibfi/annif bash
 
-Here the `annif-projects/` directory is assumed to exist in home directory on host (and it is mounted with the same name on the root of the container filesystem). From here on the post-installation steps for using Annif in [[Getting Started]] can be followed. 
+Here the `annif-projects/` directory is assumed to exist in home directory on host (and it is mounted with the same name on the root of the container filesystem). From here on the post-installation steps for using Annif in [[Getting Started]] can be followed.
 
 Specifically, the template configuration file [`projects.cfg.dist`](https://github.com/NatLibFi/Annif/blob/main/projects.cfg.dist) can be placed to `~/annif-projects/` in the host system with the name `projects.cfg` along the vocabulary and training data (e.g. [Annif-corpora](https://github.com/NatLibFi/Annif-corpora)).
 
@@ -49,12 +49,12 @@ If you have chosen to include the spaCy analyzer optional feature (included by d
         --tag annif-custom https://github.com/NatLibFi/Annif.git
 
 # Using Annif with Gunicorn and NGINX
-Different containerized services can be conveniently linked together by using [docker-compose](https://docs.docker.com/compose/). The instructions to set up the services are in [`docker-compose.yml`](https://github.com/NatLibFi/Annif/blob/main/docker-compose.yml), which in this case instructs docker to start separate containers for 
+Different containerized services can be conveniently linked together by using [docker-compose](https://docs.docker.com/compose/). The instructions to set up the services are in [`docker-compose.yml`](https://github.com/NatLibFi/Annif/blob/main/docker-compose.yml), which in this case instructs docker to start separate containers for
 
 * Gunicorn server running Annif Web UI
 * [NGINX proxy server](https://nginx.org/en/docs/)
 
-To start these services, while in a directory where the `docker-compose.yml` is (only this file is necessary; the whole Annif repository is not), run 
+To start these services, while in a directory where the `docker-compose.yml` is (only this file is necessary; the whole Annif repository is not), run
 
     ANNIF_PROJECTS=~/annif-projects MY_UID=$(id -u) MY_GID=$(id -g) docker-compose up
 
@@ -88,5 +88,5 @@ It is possible to mount also the Annif source code into the container, which all
 
 ---
 
-[[← Architecture|Architecture]] | [[Running as a WSGI service →|Running-as-a-WSGI-service]]
+[[← Architecture|Architecture]] | [[Exposing Annif to the Internet →|Exposing Annif to the Internet]]
 

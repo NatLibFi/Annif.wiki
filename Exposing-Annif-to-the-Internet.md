@@ -44,3 +44,7 @@ The image includes Gunicorn as well as all optional dependencies of Annif
 For a real-world example of Annif deployment, see the [Finto AI service](https://ai.finto.fi/) by the National Library of Finland, which runs on OpenShift Container Platform. See [Finto AI's GitHub repository](https://github.com/NatLibFi/FintoAI) for the service configuration.
 
 See also: [Annif tutorial: production use](https://github.com/NatLibFi/Annif-tutorial#book-optional-production-use)
+
+---
+
+[[← Usage with Docker|Usage-with-Docker]] | [[Running as a WSGI service →|Running-as-a-WSGI-service]]

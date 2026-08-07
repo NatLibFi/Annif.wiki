@@ -86,4 +86,4 @@ If you have problems, make sure to check the Apache error log, which is `/var/lo
 
 ---
 
-[[← Usage with Docker|Usage-with-Docker]] | [[Command line interface →|Command-line-interface]]
+[[← Exposing Annif to the Internet|Exposing-Annif-to-the-Internet]] | [[Development flow, branches and tags →|Development-flow,-branches-and-tags]]

@@ -11,4 +11,4 @@ The following table summarizes environment variables that can be used to configu
 
 ---
 
-[[← Getting started|Getting-started]] | [[System requirements →|System-requirements]]
+[[← Optional features and dependencies|Optional-features-and-dependencies]] | [[Backward compatibility between releases →|Backward-compatibility-between-releases]]
