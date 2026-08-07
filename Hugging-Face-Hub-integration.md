@@ -2,7 +2,7 @@ Annif integration with Hugging Face Hub allows to easily upload and download pro
 
 Downloads are possible from public repositories without logging in to Hugging Face Hub, but for all uploads and for downloads from private repositories you need to have logged in using the [`hf auth login` command](https://huggingface.co/docs/huggingface_hub/guides/cli#huggingface-cli-login) or to give a [User Access token](https://huggingface.co/docs/hub/security-tokens) with the `--token` option of the `annif upload` or `annif download` commands.
 
-The integration utilizes the [Hugging Face Hub cache-system](https://huggingface.co/docs/huggingface_hub/guides/manage-cache); to explore the cache, use `hf cache scan` command, and to delete items from the cache, use `hf cache delete`. 
+The integration utilizes the [Hugging Face Hub cache-system](https://huggingface.co/docs/huggingface_hub/guides/manage-cache); to explore the cache, use `hf cache scan` command, and to delete items from the cache, use `hf cache delete`.
 
 Note that using [glob wildcards](https://en.wikipedia.org/wiki/Glob_(programming)) (e.g. `*` or `?`) in the projects id patterns for the below commands can make the shell to [expand the wildcards](https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html) to matching _filenames_, instead of the intended projects, because the shell expansion happens before Annif processes the command arguments. At least when targeting all projects with `*` pattern the shell expands it to all filenames in the directory. To avoid shell expansion, use quotion marks around the pattern, e.g. `"*"`.
 
@@ -15,7 +15,7 @@ The download command enables to download selected projects and their associated 
 
 For example, download the yso-mllm-en project from [NatLibFi/FintoAI-data-YSO repository](https://huggingface.co/NatLibFi/FintoAI-data-YSO) and show the fetched files:
 ```
-$ annif download yso-mllm-en NatLibFi/FintoAI-data-YSO  # --trust-repo is needed if this is the first download from the repo 
+$ annif download yso-mllm-en NatLibFi/FintoAI-data-YSO  # --trust-repo is needed if this is the first download from the repo
 
 Downloading project(s): yso-mllm-en
 projects/yso-mllm-en.zip: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 2.11M/2.11M [00:00<00:00, 8.72MB/s]
@@ -60,7 +60,7 @@ The commit message can be specified with `--commit-message` option; the default 
 The branch to upload to can set by the `--revision` option, the default branch is `main`. Note that the branch needs to exist before upload, see below how to create branches.
 
 ## Model Cards
-The Hugging Face Hub has good support for metadata of the models by using [Model Cards](https://huggingface.co/docs/hub/model-cards). 
+The Hugging Face Hub has good support for metadata of the models by using [Model Cards](https://huggingface.co/docs/hub/model-cards).
 Annif automatically creates or updates some information of the Model Cards on project uploads. By default when running `annif upload` (without `--no-modelcard` option):
 - if Model Card does not exist in the destination repository, it is created with default contents,
 - if Model Card exists, its project list and metadata are updated as necessary.
@@ -79,4 +79,4 @@ A new tag, e.g. `2024-04`, can be created with the command
 
 ---
 
-[[← Subject exclusion and inclusion|Subject-exclusion-and-inclusion]] | [[Achieving good results →|Achieving-good-results]]
+[[← Subject exclusion and inclusion|Subject-exclusion-and-inclusion]] | [[Backends →|Backends]]

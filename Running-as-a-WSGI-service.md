@@ -56,7 +56,7 @@ Switch back to the `root` user. Create the directory `/var/www/Annif` and the fi
 
     import sys
     sys.path.append('/srv/Annif/venv/lib/python3.10/site-packages')
-    
+
     from annif import create_app
     application = create_app()
 
@@ -86,4 +86,4 @@ If you have problems, make sure to check the Apache error log, which is `/var/lo
 
 ---
 
-[[← Exposing Annif to the Internet|Exposing-Annif-to-the-Internet]] | [[Development flow, branches and tags →|Development-flow,-branches-and-tags]]
+[[← Exposing Annif to the Internet|Exposing-Annif-to-the-Internet]] | [[Achieving good results →|Achieving-good-results]]

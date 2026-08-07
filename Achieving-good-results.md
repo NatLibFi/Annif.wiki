@@ -42,8 +42,8 @@ The second most important backend is probably `mllm`. Its lexical approach compl
 
 After getting these two to work you can move on to the ensembles, or try to get some of the other backends working. `omikuji` is highly recommended, as it tends to give excellent results with minimal (default) configuration. `fasttext` is another alternative to try, but a problem with fastText is that it has a lot of (hyper)parameters that need to be set just right to get good results.
 
-In case of long documents that have an abstract and/or introduction it can be very advantageous to base the suggestions only on the beginning part of a document. 
-This can be achieved by using the `limit` transformation (setting `transform=limit(x)` in the project configuration), which simply truncates an input document to its first `x` characters before passing it to the backend. 
+In case of long documents that have an abstract and/or introduction it can be very advantageous to base the suggestions only on the beginning part of a document.
+This can be achieved by using the `limit` transformation (setting `transform=limit(x)` in the project configuration), which simply truncates an input document to its first `x` characters before passing it to the backend.
 For example for [JYU theses](https://github.com/NatLibFi/Annif-corpora/tree/master/fulltext/jyu-theses#theses-from-university-of-jyv%C3%A4skyl%C3%A4) a good value for `limit` is 5000.
 
 You can also check how changing the `token_min_length` parameter of the [analyzer](https://github.com/NatLibFi/Annif/wiki/Analyzers) of your project affects results. By default the value of this parameter is three, but depending on language and documents it can be worthwhile to change it. For example, decreasing the `token_min_length` to two allows suggestions based on two letter words, such as "UK", which would be discarded by the analyzer when using the default value.
@@ -56,4 +56,4 @@ Once you have a basic ensemble working, you can try a smart ensemble such as `pa
 
 
 ---
-[[← 🤗 Hugging Face Hub integration |Hugging-Face-Hub-integration]] | [[Reusing preprocessed training data →|Reusing-preprocessed-training-data]]
+[[← Running as a WSGI service|Running-as-a-WSGI-service]] | [[Reusing preprocessed training data →|Reusing-preprocessed-training-data]]

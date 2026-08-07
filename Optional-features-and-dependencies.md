@@ -162,4 +162,4 @@ If you have installed Annif from GitHub, use this instead:
 
 ---
 
-[[← Project configuration|Project-configuration]] | [[Backward compatibility between releases →|Backward-compatibility-between-releases]]
+[[← Project configuration|Project-configuration]] | [[Environment variables →|Environment-variables]]

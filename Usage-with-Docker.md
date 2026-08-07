@@ -88,5 +88,5 @@ It is possible to mount also the Annif source code into the container, which all
 
 ---
 
-[[← Architecture|Architecture]] | [[Exposing Annif to the Internet →|Exposing Annif to the Internet]]
+[[← Backend:-Dummy|Backend:-Dummy]] | [[Exposing Annif to the Internet →|Exposing Annif to the Internet]]
 

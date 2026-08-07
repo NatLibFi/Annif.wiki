@@ -57,4 +57,4 @@ The base image that we use is an [official Python image from DockerHub](https://
 The image of a given Annif version will be occasionally rebuilt to apply security updates to it. The vocabularies and models/projects **must remain compatible** between the rebuilds.
 
 ---
-[[← Optional features and dependencies|Optional-features-and-dependencies]] | [[Architecture →|Architecture]]
+[[← Environment variables|Environment-variables]] | [[Architecture →|Architecture]]
