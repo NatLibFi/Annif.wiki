@@ -1,5 +1,3 @@
-# Annif Environment Variables
-
 The following table summarizes environment variables that can be used to configure Annif and some of its supporting features:
 
 | Variable | Default | Description |
@@ -7,27 +5,27 @@ The following table summarizes environment variables that can be used to configu
 | `ANNIF_PROJECTS` | `projects.{cfg,toml,d}` | Path to the projects configuration file or directory (override with `--projects` CLI option) |
 | `ANNIF_DATADIR` | `data` | Directory for storing vocabularies, models, and other data files |
 | `ANNIF_PROJECTS_INIT` | `.*` (match all) | Regex pattern to filter which projects are initialized at startup |
-| `ANNIF_MAX_FORM_MEMORY_SIZE` | 20_000_000 (20 MB) | Maximum size for form data memory buffers |
-| `ANNIF_MAX_CONTENT_LENGTH` | 20_000_000 (20 MB) | Maximum size for request bodies |
+| `ANNIF_MAX_FORM_MEMORY_SIZE` | 20_000_000 (20 MB) | Maximum size for form data (limits the suggest method of the REST API) |
+| `ANNIF_MAX_CONTENT_LENGTH` | 20_000_000 (20 MB) | Maximum size for request bodies (limits all methods of the REST API) |
 | `HF_HOME` | `~/.cache/huggingface` | Hugging Face cache directory location|
 
-## Annif-Specific Variables
+## Annif-specific variables
 
 ### `ANNIF_PROJECTS`
 
 Specifies the path to the projects configuration file or directory. Annif uses this to discover and load project definitions.
 
-- **Accepts:** Path to a `projects.cfg`, `projects.toml` file, or a `projects.d` directory
-- **Example:** `ANNIF_PROJECTS=my-annif-projects/my-projects.cfg`
+- **Accepts:** Path to a `.cfg` or `.toml` file, or a directory containing such files.
+- **Example:** `ANNIF_PROJECTS=my-projects/my-projects.cfg`
 
 See [[Project configuration]] for details on project configuration files.
 
 ### `ANNIF_DATADIR`
 
-Specifies the directory where Annif stores its data files, including loadedvocabularies and trained models.
+Specifies the directory where Annif stores its data files, including loaded vocabularies and trained models.
 
 - **Accepts:** Absolute or relative path
-- **Example:** `ANNIF_DATADIR=my-annif-data`
+- **Example:** `ANNIF_DATADIR=/home/user/my-data`
 
 ### `ANNIF_PROJECTS_INIT`
 
@@ -50,11 +48,11 @@ This variable is passed to Flask as its [`MAX_CONTENT_LENGTH`](https://flask.pal
 - **Accepts:** Integer value in bytes
 - **Example:** `ANNIF_MAX_CONTENT_LENGTH=100000000`
 
-## Related Environment Variables
+## Related environment variables
 
 ### `HF_HOME`
 
-[Used by the hugginface_hub](https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhome) library via `annif download` CLI command to specify a cache directory for downloaded models.
+Used [by the hugginface_hub](https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhome) library via `annif download` CLI command to specify a cache directory for downloaded models.
 
 See [[Hugging Face Hub integration]] for more details.
 
