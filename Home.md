@@ -14,12 +14,6 @@ Get started with Annif, understand system requirements, and learn about supporte
 - [[Backward compatibility between releases]]: What parts of Annif can and cannot change
 - [[Architecture]]: Overview of Annif’s design
 
-## 🚀 Deployment
-Guides for running Annif in production environments.
-- [[Usage with Docker]]: Containerized deployment
-- [[Exposing Annif to the Internet]]: Security and stability considerations for a publicly accessible service
-- [[Running as a WSGI service]]: Deployment as a traditional web service
-
 ## 🖥️ User Interfaces
 Explore the different ways to interact with Annif.
 - [[Command line interface]]: For Annif projects administration
@@ -33,12 +27,6 @@ Features to tweak text inputs and help in workflows.
 - [[Language detection]]: Automatic language identification with CLI or API methods
 - [[Subject exclusion and inclusion]]: Exclude certain subjects from a vocabulary
 - [[🤗 Hugging Face Hub integration|Hugging Face Hub integration]]: Share and reuse models via Hugging Face
-
-## 🎯 Optimization Techniques
-Tips and tricks for improving results.
-- [[Achieving good results]]: Best practices
-- [[Reusing preprocessed training data]]: Save time and resources
-- [[Generating synthetic training data]]: Augment your datasets
 
 ## 🧩 Backends
 Annif supports a variety of backends (algorithms) for different use cases. See a [[comparison table|Backends]] and each backend’s page for details and configuration options.
@@ -54,6 +42,18 @@ Annif supports a variety of backends (algorithms) for different use cases. See a
 - [[nn_ensemble|Backend: nn_ensemble]]
 - [[HTTP|Backend: HTTP]]
 - [[Dummy|Backend: Dummy]]
+
+## 🚀 Deployment
+Guides for running Annif in production environments.
+- [[Usage with Docker]]: Containerized deployment
+- [[Exposing Annif to the Internet]]: Security and stability considerations for a publicly accessible service
+- [[Running as a WSGI service]]: Deployment as a traditional web service
+
+## 🎯 Optimization Techniques
+Tips and tricks for improving results.
+- [[Achieving good results]]: Best practices
+- [[Reusing preprocessed training data]]: Save time and resources
+- [[Generating synthetic training data]]: Augment your datasets
 
 ## 🛠️ Development & Contribution
 For contributors.
