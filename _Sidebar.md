@@ -7,10 +7,6 @@
   * [[Optional features and dependencies]]
   * [[Backward compatibility between releases]]
   * [[Architecture]]
-* 🚀 Deployment
-  * [[Usage with Docker]]
-  * [[Exposing Annif to the Internet]]
-  * [[Running as a WSGI service]]
 * 🖥️ User Interfaces
   * [[Command line interface]]
   * [[Web user interface]]
@@ -21,10 +17,6 @@
   * [[Language detection]]
   * [[Subject exclusion and inclusion]]
   * [[🤗 Hugging Face Hub integration|Hugging Face Hub integration]]
-* 🎯 Optimization Techniques
-  * [[Achieving good results]]
-  * [[Reusing preprocessed training data]]
-  * [[Generating synthetic training data]]
 * 🧩 [[Backends]]
   * [[TF-IDF|Backend: TF-IDF]]
   * [[fastText|Backend: fastText]]
@@ -38,10 +30,18 @@
   * [[nn_ensemble|Backend: nn_ensemble]]
   * [[HTTP|Backend: HTTP]]
   * [[Dummy|Backend: Dummy]]
+* 🚀 Deployment
+  * [[Usage with Docker]]
+  * [[Exposing Annif to the Internet]]
+  * [[Running as a WSGI service]]
+* 🎯 Optimization Techniques
+  * [[Achieving good results]]
+  * [[Reusing preprocessed training data]]
+  * [[Generating synthetic training data]]
 * 🛠️ Development & Contribution
   * [[Development flow, branches and tags]]
-  * [[Release process]]
   * [[Creating a new backend]]
+  * [[Release process]]
 * 🆘 Troubleshooting & Support
   * [Annif-users mailing list/forum](https://groups.google.com/forum/#!forum/annif-users) ↗️
   * [GitHub Issues](https://github.com/NatLibFi/Annif/issues) ↗️
