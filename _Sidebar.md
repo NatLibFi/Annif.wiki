@@ -5,6 +5,7 @@
   * [[Corpus formats]]
   * [[Project configuration]]
   * [[Optional features and dependencies]]
+  * [[Environment variables]]
   * [[Backward compatibility between releases]]
   * [[Architecture]]
 * 🖥️ User Interfaces

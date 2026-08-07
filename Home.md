@@ -10,6 +10,7 @@ Get started with Annif, understand system requirements, and learn about supporte
 - [[Corpus formats]]: Supported formats for collections of documents (with or without assigned subjects) used for training, evaluation and testing
 - [[Project configuration]]: How to set up and manage projects
 - [[Optional features and dependencies]]: Some Annif features and backends need installing extra dependencies
+- [[Environment variables]]: Variables for configuring Annif and its components
 - [[Backward compatibility between releases]]: What parts of Annif can and cannot change
 - [[Architecture]]: Overview of Annif’s design
 
