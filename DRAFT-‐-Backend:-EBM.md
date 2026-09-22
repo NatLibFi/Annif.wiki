@@ -54,7 +54,7 @@ EBM backend can be run in two possible modes, which governs where the embeddings
 
 1. In the in-process mode the embeddings are generated locally in the same process as Annif is running. This typically requires using an environment having a GPU. Embedding is performed using [sentence-transformers library](https://github.com/huggingface/sentence-transformers).
 
-2. In the API mode the embeddings are generated in another service via an API, which can be either an OpenAI style API or a Huggingface TEI API. The API service could run on cloud or an own server platform.
+2. In the API mode the embeddings are generated in another service via an OpenAI compatible API. The API service could run on cloud or an own server platform.
 
 Note that the in-process mode possibly offers a better performance than is available via an API service owing to batch processing. The in-process mode is thus better suited for training and indexing documents in local runs, while the API mode can be the preferred option for continously running Annif as a service. You can reconfigure the deployment-type between production and training. 
 
@@ -152,7 +152,7 @@ is a model fine-tuned for matching German title to keyword pairs.
 
 To use an OpenAI compatible API, you can use a configuration like this:
 ```
-embedding_model_deployment=OpenAI
+embedding_model_deployment=API
 embedding_model_args={"api_address": "<API_URL>"}
 encode_args_documents={"truncate_prompt_tokens": 8192}
 encode_args_vocab={"truncate_prompt_tokens": 8192}
