@@ -14,7 +14,7 @@ Then install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E voikko
+    uv sync --extra voikko
 
 # spaCy analyzer
 
@@ -24,7 +24,7 @@ Install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E spacy
+    uv sync --extra spacy
 
 You will need to download [language-specific models](https://spacy.io/usage/models) separately. Typically there are several different models available for each language - the smallest ones work just fine as we only need support for lemmatization but not any advanced features supported in the larger models.
 
@@ -44,7 +44,7 @@ Install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E estnltk
+    uv sync --extra estnltk
 
 # Language filtering with pycld3
 <details>
@@ -76,9 +76,29 @@ Install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E fasttext
+    uv sync --extra fasttext
 
 # Neural network backend (nn_ensemble)
+<details>
+<summary><b><u>
+NOTE: THIS BACKEND IS REIMPLEMENTED USING PYTORCH IN THE FORTHCOMING ANNIF 1.5 RELEASE
+</b></u></summary>
+
+## Installation on Annif 1.5
+Using the nn_ensemble backend requires PyTorch. PyPI provides a pre-built package of PyTorch supporting only a specific CUDA version, so to install PyTorch to be used with a specific CUDA version, or with only CPU, it is necessary to set the index from which pip will fetch the wheel to install. For this there exists the `--index-url` option. But then, to be able to install packages not in the given (primary) index, it is required the add also `--extra-index-url` pointing to PyPI. So, you can install the NN optional dependency with CPU only support like this:
+
+
+    pip install annif[nn] --index-url https://download.pytorch.org/whl/cpu --extra-index-url=https://pypi.org/simple
+
+For the CUDA and ROCm support variants for different operating systems the values for the `--index-url` option can be seen [here on PyTorch website](https://pytorch.org/get-started/locally/).
+
+If you have installed Annif from GitHub, use this instead for CPU-only support:
+
+    uv sync --extra nn --extra torch-cpu
+
+***
+
+</details>
 
 Using the nn_ensemble backend requires TensorFlow 2. PyPI provides pre-built packages of TensorFlow so no compilation is necessary. You can install the optional dependencies like this:
 
@@ -86,7 +106,7 @@ Using the nn_ensemble backend requires TensorFlow 2. PyPI provides pre-built pac
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E nn
+    uv sync --extra nn
 
 If this fails with an error like `Could not find a version that satisfies the requirement tensorflow==2.0.*`, you may need to upgrade your `pip` first, like this:
 
@@ -135,7 +155,7 @@ Install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E omikuji
+    uv sync --extra omikuji
 
 # STWFSA backend
 
@@ -145,7 +165,7 @@ Install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E stwfsa
+    uv sync --extra stwfsa
 
 # YAKE backend
 
@@ -158,7 +178,7 @@ Install the optional feature:
 
 If you have installed Annif from GitHub, use this instead:
 
-    poetry install -E yake
+    uv sync --extra yake
 
 ---
 
