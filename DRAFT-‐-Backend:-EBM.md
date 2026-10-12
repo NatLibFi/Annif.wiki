@@ -274,7 +274,7 @@ backend=ebm
 vocab=gnd
 limit=100
 embedding_model_name=jinaai/jina-embeddings-v3
-embeddig_model_args={
+embedding_model_args={
   "device": "cuda",
   "trust_remote_code": True}
 encode_args_vocab={
