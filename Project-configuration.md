@@ -38,6 +38,22 @@ Some backends also use additional parameters (`tfidf` doesn't), but if they are 
 
 For some commands it is possible to override a parameter set in the configuration file using the `--backend-param` option; the  syntax for this is `--backend-param <backend>.<parameter>=<value>`.
 
+# Environment variable interpolation in project configuration
+
+The value of any project configuration option may contain `${VARNAME}` placeholders, which are replaced with the value of the corresponding environment variable when the configuration is read. This makes it possible to keep deployment-specific settings, such as paths or access tokens, out of the configuration file itself. For example:
+
+```
+[yso-dm-fi]
+name = "YSO DM Rerank"
+language = "fi"
+backend = "dm_rerank"
+endpoint = "${DM_SERVICE_URL}/v1/systemone"
+sources = "yso-mllm-fi"
+vocab = "yso"
+```
+
+If a referenced environment variable is not set, Annif reports a configuration error and refuses to start, so missing variables are detected early. The substitution is performed lazily when the option value is used; other uses of the dollar sign in the value are left unchanged.
+
 # Backends
 
 For an overview of available backends, see [[Backends]].

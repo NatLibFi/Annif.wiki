@@ -16,6 +16,8 @@ Annif includes multiple backends that implement or use (via external libraries) 
 | [PAV](https://github.com/NatLibFi/Annif/wiki/Backend%3A-PAV)         | Ensemble    | No  | A trainable dynamic ensemble that intelligently combines results from multiple projects.                    | ?            | ?          | No  |
 | [YAKE](https://github.com/NatLibFi/Annif/wiki/Backend%3A-YAKE)        | Lexical     | Yes | An unsupervised keyword extraction method applied to find vocabulary terms. Requires no training.           | NA           | long       | No  |
 | [STWFSA](https://github.com/NatLibFi/Annif/wiki/Backend%3A-STWFSA)      | Lexical     | Yes | Statistical translation weighted finite state automaton.                                                    | ?            | short/long | No  |
+| [EBM](https://github.com/NatLibFi/Annif/wiki/Backend%3A-EBM)              | Lexical     | Yes | Embedding based matching: sentence transformer embeddings of the input text and subject terms, reranked by a trained ranker. Works well also with few training documents. | ? | long       | No  |
+| [dm_rerank](https://github.com/NatLibFi/Annif/wiki/Backend%3A-dm_rerank)   | Ensemble    | No  | Reranks the candidates of source projects by querying an external decision model service (e.g. llama.cpp with a decision model). | NA           | short/long | Yes |
 | [HTTP](https://github.com/NatLibFi/Annif/wiki/Backend%3A-HTTP)        | Special     | No  | Communicates with a REST API that provides a suggest method, e.g. with another instance of Annif.           | NA           | NA         | No  |
 | [Dummy](https://github.com/NatLibFi/Annif/wiki/Backend%3A-Dummy)       | Special     | No  | Returns fixed results (used for internal testing).                                                          | NA           | NA         | NA  |
 
@@ -41,6 +43,7 @@ Annif includes multiple backends that implement or use (via external libraries) 
 - Supports hyperopt: Whether the backend supports hyperparameter optimization using `annif hyperopt` command. The optimized parameters are
     - the hyperparameters of the tree algorithm with the MLLM backend
     - the source project weights with the ensemble backend
+    - the `model-strength` and `gate-threshold` blend parameters with the dm_rerank backend
 
 ---
 [[← 🤗 Hugging Face Hub integration|Hugging-Face-Hub-integration]] | [[TF-IDF →|Backend:-TF-IDF]]

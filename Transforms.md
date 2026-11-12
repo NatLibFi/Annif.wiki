@@ -15,11 +15,11 @@ This can be used to set up projects that operate only on e.g. the abstract or ti
 
 ## `filter_lang` transform
 
-Filters out sentences of the text whose language is different than the project language. It can take `text_min_length` and/or `sentence_min_length` keyword parameters.
+Filters out sentences of the text whose language is different than the project language. It can take `text_min_length`, `sentence_min_length` and/or `min_ratio` keyword parameters.
 
 Generally, any text-parts in a "foreign" language are just useless or act as noise distracting analyzers and backends. When the limit transform is used the effect of these disadvantages can become more serious: for a document that has abstracts in two or even three languages (which is typical for theses) the retained text can mostly be in "foreign" languages.
 
-The language detection is performed with [Simplemma](https://github.com/adbar/simplemma). Detection and filtering is performed sentence-by-sentence. Because language detection for short sentences is unreliable, all sentences shorter than the `sentence_min_length` parameter value (in characters, by default 50) bypass the filtering. Also, if the whole text is shorter than `text_min_length` (by default 500) it bypasses the language filtering as one.
+The language detection is performed with [Simplemma](https://github.com/adbar/simplemma). Detection and filtering is performed sentence-by-sentence. Because language detection for short sentences is unreliable, all sentences shorter than the `sentence_min_length` parameter value (in characters, by default 50) bypass the filtering. Also, if the whole text is shorter than `text_min_length` (by default 500) it bypasses the language filtering as one. A sentence is retained only if at least the `min_ratio` proportion (by default 0.5, i.e. 50%) of it is detected to be in the project language; raise the value to make the filtering more strict.
 
 When `filter_lang` is combined with the `limit` transform, for performance reasons it can be useful to apply an initial limit transform to avoid passing unnecessary amount of text to the language detection, for example with a transform setting like `transform=limit(15000),filter_lang,limit(5000)`.
 

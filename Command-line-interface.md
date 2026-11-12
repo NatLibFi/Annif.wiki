@@ -6,7 +6,7 @@ Annif provides a command line interface (CLI) for administrative tasks such as t
 > [!TIP]
 > You can also run `annif --help` or `annif <command> --help` in your terminal to see available commands and options.
 
-## Shell compeletions
+## Shell completions
 
 Annif CLI commands supports tab-key completion in bash, zsh and fish shells for commands and options and project id, vocabulary id and path parameters.
 
