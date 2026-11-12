@@ -83,4 +83,4 @@ Evaluate a directory full of files in fulltext [[document corpus|Document corpus
     annif eval nn-ensemble-en /path/to/documents/
 
 ---
-[[← PAV|Backend:-PAV]] | [[HTTP →|Backend:-HTTP]]
+[[← PAV|Backend:-PAV]] | [[dm_rerank →|Backend:-dm_rerank]]

@@ -33,4 +33,4 @@ Evaluate a directory full of files in fulltext [[document corpus|Document corpus
     annif eval http-en /path/to/documents/
 
 ---
-[[← nn_ensemble|Backend:-nn_ensemble]] | [[Dummy →|Backend:-Dummy]]
+[[← dm_rerank|Backend:-dm_rerank]] | [[Dummy →|Backend:-Dummy]]

@@ -78,4 +78,4 @@ Evaluate a directory full of files in fulltext [[document corpus|Document corpus
     annif eval yso-mllm-en /path/to/documents/
 
 ---
-[[← Omikuji|Backend:-Omikuji]] | [[STWFSA →|Backend:-STWFSA]]
+[[← Omikuji|Backend:-Omikuji]] | [[EBM →|Backend:-EBM]]

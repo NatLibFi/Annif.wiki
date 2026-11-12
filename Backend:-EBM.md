@@ -386,3 +386,5 @@ Evaluate a directory full of files in fulltext [[document corpus|Document corpus
 
     annif eval ebm-bge-m3 /path/to/documents/
 
+---
+[[← MLLM|Backend:-MLLM]] | [[STWFSA →|Backend:-STWFSA]]

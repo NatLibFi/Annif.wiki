@@ -77,4 +77,4 @@ Evaluate a directory full of files in fulltext [[document corpus|Document corpus
 If you have questions about the algorithm or about AutoSE in general, please use the contact information given on the [AutoSE webpage](https://www.zbw.eu/en/about-us/key-activities/automated-subject-indexing).
 
 ---
-[[← MLLM|Backend:-MLLM]] | [[YAKE →|Backend:-YAKE]]
+[[← EBM|Backend:-EBM]] | [[YAKE →|Backend:-YAKE]]
