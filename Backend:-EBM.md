@@ -37,7 +37,10 @@ https://doi.org/10.5555/3454287.3454810
 Proceedings of the 16 Th International Joint Conference on Artifical
 Intelligence (IJCAI99), 668–673.
 
-![Embedding Based Matching Sketch](ebm-sketch.svg)  # **TODO: Add image ebm-sketch.svg**
+Sketch of EBM Processing Pipeline:
+
+<img width="794" height="1123" alt="Sketch of EBM Processing Pipeline" src="https://github.com/user-attachments/assets/33a92c4f-65f9-4b15-b795-00f31b9bdc30" />
+
 
 ## When to use EBM?
 
@@ -66,7 +69,6 @@ pip install annif[ebm-in-process]
 
 Some particular embedding models (e.g. jina-ai embeddings) may need further
 dependencies, which you would find on a model's Hugging Face model card.
-TODO Also add CUDA modules can be required to be installed for using GPU?
 
 For the API mode:
 ```bash
