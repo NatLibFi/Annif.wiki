@@ -13,9 +13,9 @@ where `source` is the (unmodified) source score, `p` is the decision model score
 ## Setting up the decision model service
 See the [blog post](https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp) for details. Good models to try include lev 4B, Kev-4B, Clef-Flash 9B and OpenJev 27B. Here is an example llama.cpp command line that worked well for a V100 32GB GPU:
 
-    llama serve -m Kev-4B-Q8_0.gguf -lv 4 --parallel 50 -ub 2048
+    llama serve -m Kev-4B-Q8_0.gguf -lv 4 --parallel 50 -ub 2048 -c 500000
 
-For good performance, you should use a high `--parallel value`, ideally matching the max-candidates setting (or half of it), but this will limit context size for individual requests. You can also set `--fit-target 128` to leave less VRAM unused (default is 1024 MB).
+For good performance, you should use a high `--parallel value`, ideally matching the `max-candidates` setting (or half of it), but this will limit context size for individual requests. The total context size (500,000 tokens in the above example, set using `-c`) will be split up among the parallel workers, so the effective context size is 10,000 tokens in the example. You can also set `--fit-target 128` to leave less VRAM unused (default is 1024 MB).
 
 ## Example configuration
 
