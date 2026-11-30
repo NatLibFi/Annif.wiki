@@ -2,6 +2,9 @@ The `ensemble` backend implements a simple ensemble, i.e. a method for combining
 
 It is easy to start using because it requires no algorithm-specific configuration apart from the `sources` setting.
 
+> [!NOTE]
+> Since Annif 1.5 the source projects can use a smaller subset vocabulary than the ensemble project they belong to. The ensemble project combines suggestions, aligned by URIs.
+
 > [!TIP]
 > Use the ensemble backend to improve results by combining complementary backends, such as Omikuji (associative) and MLLM (lexical).
 
