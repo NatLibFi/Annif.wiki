@@ -1,8 +1,11 @@
-The `nn_ensemble` backend implements a trainable dynamic ensemble that intelligently combines results from multiple projects. Subject suggestion requests to the ensemble backend will be re-routed to the source projects. The results from the source projects will be re-weighted using a neural network implemented using [Keras](https://keras.io/) and [TensorFlow](https://www.tensorflow.org/) 2. Initially (with no training), the backend behaves exactly like a basic [[ensemble|Backend: ensemble]] backend, but the training data is then used to fine-tune the output to better match the given manually assigned subjects in the training documents.
+The `nn_ensemble` backend implements a trainable dynamic ensemble that intelligently combines results from multiple projects. Subject suggestion requests to the ensemble backend will be re-routed to the source projects. The results from the source projects will be re-weighted using a neural network implemented using [PyTorch](https://pytorch.org/). Initially (with no training), the backend behaves exactly like a basic [[ensemble|Backend: ensemble]] backend, but the training data is then used to fine-tune the output to better match the given manually assigned subjects in the training documents.
 
 This backend is similar in spirit to the [[PAV|Backend: PAV]] backend, but unlike PAV, this backend also supports [online learning](https://en.wikipedia.org/wiki/Online_machine_learning), which means that it can be further trained during use via the `learn` command in the Annif CLI and REST API.
 
-TensorFlow may be able to utilize a GPU if the system has one available - see the TensorFlow documentation for details. In practice, when training an ensemble, the great majority of processing time is typically spent processing the document in the source projects, so the extra benefit of a GPU is likely to be minimal.
+PyTorch may be able to utilize a GPU if the system has one available - see the PyTorch documentation for details. In practice, when training an ensemble, the great majority of processing time is typically spent processing the document in the source projects, so the extra benefit of a GPU is likely to be minimal.
+
+> [!NOTE]
+> Since Annif 1.5 the source projects can use a smaller subset vocabulary than the nn_ensemble project they belong to. The nn_ensemble project combines suggestions, aligned by URIs.
 
 See also the [Annif-tutorial exercise about NN ensemble project](https://github.com/NatLibFi/Annif-tutorial/blob/master/exercises/OPT_nn_ensemble_project.md).
 
@@ -20,9 +23,7 @@ backend=nn_ensemble
 sources=tfidf-en,mllm-en
 limit=100
 vocab=yso
-nodes=100
-dropout_rate=0.2
-epochs=10
+max-epochs=20
 learn-epochs=1
 allow_learn=true
 ```
@@ -33,22 +34,25 @@ The following backend-specific parameters are supported:
 
 Parameter | Description
 --------- | --------------------------------------------------
-nodes | The number of nodes (neurons) in the hidden layer of the neural network. Defaults to 100
-dropout_rate | The amount of dropout to apply between layers (between 0.0 and 1.0) during training. Defaults to 0.2
-optimizer | The optimizer to use. Defaults to "adam"
-epochs | The number of passes over the initial training data to perform. Defaults to 10
+max-epochs | The maximum number of passes over the initial training data to perform (subject to early stop). Defaults to 50
 learn-epochs | The number of passes over the data to perform when performing online learning. Defaults to 1
-lr | The learning rate of the optimizer. Default depends on the optimizer
+lr | The learning rate of the optimizer. Defaults to 0.003
+batch-size | The number of examples that are processed at the same time. Defaults to 256
 lmdb_map_size | Maximum size of the LMDB database in bytes. The default is 1073741824 i.e. 1GB.
 allow_learn | Whether to allow using the learn method via REST API (`/v1/<project>/learn`). By default this is not allowed.
 
-The `nodes` setting determines the size of the neural network. Larger networks take up more memory, but may provide better results in some cases. The `dropout_rate` setting affects the amount of dropout regularization to apply in order to prevent overfitting. The `epochs` setting affects how much the network tries to learn from the initial training data (given using the `train` command). Some experimentation is necessary to find the optimal parameters.
+The `max-epochs` setting affects how much the network tries to learn from the initial training data (given using the `train` command), if the early-stopping criterion does not fullfill before (see below).
 
 The `sources` setting is a comma-separated list of projects whose results will be combined. Optional weights may be given like this:
 
     sources=tfidf-en:1,mllm-en:2
 
 This setting would give twice as much weight on results from `mllm-en` compared to results from `tfidf-en`.
+
+## Training early-stop
+During training the nDCG value of a small sample (n=512) of the examples is tracked, and if the value starts to decline, the training is stopped and the model from the best epoch is saved. The output is for example like this:
+
+    Backend nn_ensemble: Model no longer improving, using best epoch 4.
 
 ## Notes on LMDB storage and memory usage
 
