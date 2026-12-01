@@ -1,6 +1,6 @@
 The core of Annif can be installed from PyPI with a single command. It consists of pure Python code and the only requirement with native code dependencies is NumPy.
 
-There are some optional features that depend on external native code libraries:
+There are some optional features that depend on external additional code libraries:
 
 # voikko analyzer
 
@@ -68,7 +68,7 @@ If you have installed Annif from GitHub, use this instead:
 
 # fastText backend
 
-Using the fastText backend requires installing the fastText Python wrapper, which is provided by [fastText-wheel](https://pypi.org/project/fasttext-wheel/) and is not included by default when installing Annif.
+Using the fastText backend requires installing the fastText Python wrapper, which is provided by [fasttext-numpy2](https://pypi.org/project/fasttext-numpy2/) and is not included by default when installing Annif.
 
 Install the optional feature:
 
